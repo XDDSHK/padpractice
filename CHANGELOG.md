@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0
+
+One hi-hat, like a real kit
+- Open and closed hi-hat now play on the same pad. When a beat has an open hi-hat, your hi-hat pad lights up with an Open badge, and the step grid shows one hi-hat row with round notes for the open ones.
+- No pedal needed: hit your hi-hat pad and the beat decides whether you hear an open or closed hi-hat
+- Hi-hat pedal setup in Settings → Pads → Hi-hat: hit your hi-hat pad twice with the pedal down and twice with it up, and Pad Practice works out what your pedal sends. That can be different notes for open and closed, the pedal's position (such as controller 4), or a note of its own when you press it.
+- With a pedal, your foot decides open or closed, and Pad Practice can check it on every note: "Open hi-hat here: lift your pedal"
+- A live meter shows where your pedal is, and the MIDI monitor names your pedal's messages
+- Prefer a separate pad for open hi-hat? Choose Separate pad for open hi-hat in the same place
+- Learn all notes skips the Open hat square when one pad plays both
+
 ## 2.1.0
 
 Works with any pad, drum module, and audio interface
