@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.1
+
+- Read my SPD: understands the SPD-SX PRO's own reply format (its answers were being thrown away), switches on the USB ready signals the SPD waits for after being plugged in, and tries three times before giving up
+- Read my SPD: the troubleshooting details now show the bytes sent and received
+- Fixed: pressing Read my SPD while Pad Practice was already connecting could fail with "Failed to open serial port"
+
 ## 2.4.0
 
 Read my SPD (beta)
