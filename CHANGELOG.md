@@ -1,5 +1,82 @@
 # Changelog
 
+## 2.1.0
+
+Works with any pad, drum module, and audio interface
+- Kit following for every device: when your pad or drum module switches kits (a program change), Pad Practice switches to that kit's own layout. The first time you use a kit, it gets a copy of your current layout. Works with several devices at once and with bank select.
+- Changes you make to a layout while a kit is on are saved to that layout
+- The pad unit's screen shows the kit your pad is on
+- Sound output: choose which audio interface, headphones, or speakers play the click, drums, and backing tracks (Chrome and Edge)
+- MIDI monitor in Settings → Connection: see every hit, kit change, knob, and pedal message from every device, with filters, pause, and clear
+- Setup help for kit changes on the SPD-SX PRO, the SPD-SX, and other pads, plus new troubleshooting tips
+
+## 2.0.3
+
+- New footer at the bottom of every page, with the app version and a link to EDDSHK_PROJECTS for more free projects
+
+## 2.0.2
+
+- Fixed: in dark mode, the kit menu’s list could show white text on a white background. Menus now always use the theme’s own colors
+
+## 2.0.1
+
+- Level 1 now unlocks ten drills, beats, and a song: timing, single strokes, double strokes, accented singles, basic rock, four on the floor, rock with push, half-time, waltz, and the rock song
+- The rest of the unlocks are spread more evenly from level 2 to level 10
+
+## 2.0.0
+
+Practice smarter
+- Progress dashboard: accuracy and top tempo over the last 30 days, this week’s sessions and minutes, best tempo per drill, and your most played drills
+- Speed builder: +2 BPM after every clean bar until you fall behind, with a tempo record per drill
+- Replay: listen back to your last session against the click and see every hit and miss on a timeline
+
+More to play
+- Jam mode: backing tracks with bass and chords in seven styles (rock, pop, funk, hip-hop, jazz, reggae, metal)
+- Song mode: three songs that chain beats and fills into intros, verses, choruses, and bridges, with a song bar that shows what’s next
+- More rhythm: flams, flam taps, and drag taps; time signatures 3/4, 5/4, 6/8, and 7/8; waltz, 6/8 ballad, 5/4, and 7/8 grooves; 3 against 2 and 4 against 3 polyrhythms
+- Lesson path: a 30-day course under Play → Lessons, one lesson a day with a goal, a tip, and bonus XP
+
+Making music
+- MIDI export from the beat maker, on General MIDI drum notes, ready for your DAW
+- Beat library with starter grooves, extendable through library.json on GitHub
+- My samples: load your own drum recordings per sound and play them as a kit
+
+Smarter with your pad
+- Switch layouts automatically when your pad sends a program change on a kit change
+
+Also
+- Progress now has its own Trophies page, and a new trophy for finishing the course (18 in total)
+
+## 1.14.1
+
+- Light mode: the practice console and the 3D pad unit get a white studio finish, with light rubber pads, a white body, and the dark blue screens kept for contrast
+- White pad lights show in dark grey on the white unit so they stay visible
+
+## 1.14.0
+
+- Redesigned 3D pad unit: textured metal body with corner screws, a recessed pad well, raised rubber pads with real depth that press down when hit, a glass display, and a front edge with a status light
+- Pads cast a soft colored glow into the well when they light up
+- On computers, the unit tilts gently toward your mouse
+
+## 1.13.1
+
+- Pad tools under the pads are now one tidy toolbar: kit menu, Edit layout, Learn all notes, and a help button for pad mapping
+- Left-hand controls now come before right-hand controls in Settings → Pads
+- Page bar centered under the menu
+
+## 1.13.0
+
+- Reorganized menu with four sections: Play, Progress, Settings, and Guides
+- A page bar under the menu for each section: Play (Practice, Beat maker), Progress (Overview, History, Backup), Settings (Connection, Pads, Appearance), Guides (Overview, Connecting, Pad mapping)
+- Each section remembers the page you last used
+- Setup is now called Settings
+
+## 1.12.0
+
+- Theme switch: Auto (follows your device), Light, or Dark, from the button next to the title or under Setup → Appearance
+- Your choice is remembered and applied before the page draws, so there’s no flash on load
+- Darker accent text in light mode for better readability
+
 ## 1.11.0
 
 - New Guides tab next to Setup, with a hub for the connection guide, the pad mapping guide, and the quick start tour

@@ -497,6 +497,49 @@ select option,select optgroup{background:var(--field);color:var(--ink)}
 @media (max-width:860px){.kitwrap{max-width:420px}}
 @media (max-width:520px){.kitwrap .kpad .pn{padding:0 4px;white-space:nowrap}.kitwrap .kpad small{font-size:.62rem}.kit3d{--rx:15deg;--thick:30px;--lip:16px}.kitwrap{padding-bottom:30px}.kitwrap .kitbody{padding:10px 10px 12px}.kitwell{padding:7px}.kitwrap .kit{gap:7px}.kw-name{display:none}}
 @media (prefers-reduced-motion:reduce){.kit3d{transition:none}}
+/* Footer: link to EDDSHK_PROJECTS */
+.appfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:28px 16px 0;padding:18px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.appfoot p{margin:0}
+.appfoot p b{color:var(--ink);font-weight:650}
+.projlink{display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:8px 14px 8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.projlink small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.projlink b{display:block;font-size:1.05rem;font-weight:800;font-stretch:120%;line-height:1.2}
+.projlink svg{width:18px;height:18px;flex:0 0 auto;color:var(--cue-text);transition:transform .15s}
+.projlink:hover{border-color:var(--cue);box-shadow:0 12px 26px -18px color-mix(in srgb,var(--cue) 80%,transparent)}
+.projlink:hover svg{transform:translate(2px,-2px)}
+@media (max-width:520px){.appfoot{margin:22px 10px 0;padding:16px 2px 0;flex-direction:column;align-items:stretch}.projlink{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.projlink,.projlink svg{transition:none}}
+/* Follow your pad's kits */
+.pc-now{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.pc-now::before,.mon-kit::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--muted) 45%,transparent)}
+.pc-now.got,.mon-kit.got{color:var(--ink)}
+.pc-now.got::before,.mon-kit.got::before{background:var(--next);box-shadow:0 0 8px var(--next)}
+.pc-help{margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.pc-help summary{padding:10px 12px;cursor:pointer;font-weight:600;font-size:.92rem}
+.pc-help>p,.pc-help>ul{margin:0 12px 10px;font-size:.9rem;color:var(--muted);line-height:1.5}
+.pc-help ul{padding-left:30px;display:grid;gap:4px}
+.pc-help b{color:var(--ink)}
+.pclist li span{min-width:0}
+/* MIDI monitor */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mon-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
+.mon-bar .check{margin:0}
+.mon-btns{display:flex;gap:6px;margin-left:auto}
+.mon-btns .btn{padding:8px 12px}
+.mon-kit{display:flex;align-items:center;gap:8px;margin:12px 0 8px;font-size:.92rem;color:var(--muted)}
+.mon-wrap{max-height:340px;overflow:auto;border-radius:10px;background:linear-gradient(180deg,var(--meter-face1),var(--meter-face2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mon{width:100%;min-width:560px;border-collapse:collapse;font-size:.86rem;color:var(--meter-ink);font-variant-numeric:tabular-nums}
+.mon th{position:sticky;top:0;z-index:1;background:var(--meter-face1);text-align:left;font-weight:600;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--meter-muted);padding:9px 10px;border-bottom:1px solid var(--meter-line)}
+.mon td{padding:6px 10px;border-bottom:1px solid var(--meter-line);white-space:nowrap;vertical-align:top}
+.mon td:nth-child(4){white-space:normal;min-width:220px}
+.mon .empty td{color:var(--meter-muted);text-align:center;padding:20px;white-space:normal}
+.mtag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.08)}
+.m-notes .mtag{background:rgba(54,226,214,.2);color:#B9FFF9}
+.m-kits .mtag{background:rgba(255,138,43,.3);color:#FFE1C7}
+.m-kits td{background:rgba(255,138,43,.07)}
+.m-ctrl .mtag{background:rgba(157,139,255,.26);color:#E2DCFF}
+.m-other .mtag{color:var(--meter-muted)}
+@media (max-width:520px){.mon-btns{margin-left:0}.pclist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.pclist li span,.pclist li b{grid-column:1}.pclist li .padtool{grid-column:2;grid-row:1/span 2;align-self:center}}
 /* White studio finish for the practice console in light mode */
 :root[data-theme="light"] .practice{--surface:#FFFFFF;--raised:#FFFFFF;--field:#F3F3F1;--ink:#121316;--muted:#5C6068;--line:#DADAD6;--shadow:rgba(20,22,26,.14);--led:#121316;--accent:#121316;--btn-ink:#FFFFFF;--on-ink:#FFFFFF;--on:#14874F;--early:#1F68B5;--late:#C9531A;--wrong:#7248C8;--cue-text:#0B7A73;--next-text:#B4570F;--on-text:#14874F;--pad-ink:#17181B;--pad-sub:#6B7079;--pad-hi:#FFFFFF;--pad-lo:#E9EAE7;color-scheme:light;background:linear-gradient(180deg,#FFFFFF,#F7F7F5);border-color:#DADAD6;box-shadow:0 1px 0 #fff inset,0 22px 44px -30px rgba(20,22,26,.35)}
 :root[data-theme="light"] .practice .step, :root[data-theme="light"] .practice .btn{border-color:var(--line)}
@@ -1358,7 +1401,7 @@ button.status:hover{border-color:var(--muted)}
           <tr><td><b>Chrome or Edge</b></td><td>Runs Pad Practice and reads your pad over USB.</td><td><span class="gp-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Yes</span></td></tr>
           <tr><td><b>Built-in USB MIDI driver</b></td><td>Comes with Windows, macOS, and Android. Used when Driver Mode is GENERIC.</td><td><span class="gp-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Already installed</span></td></tr>
           <tr><td><b>Roland SPD-SX PRO driver</b></td><td>Needed for Driver Mode VENDOR, which adds USB audio for recording. Available for Windows 10 and 11 and recent macOS versions.</td><td><span class="gp-maybe">Only for VENDOR mode</span><a class="gp-link" href="https://www.roland.com/ca/support/by_product/spd-sx_pro/updates_drivers" target="_blank" rel="noopener">Roland updates and drivers</a></td></tr>
-          <tr><td><b>SPD-SX PRO App</b></td><td>Roland’s app for managing samples and kits on the pad, installed through Roland Cloud Manager.</td><td><span class="gp-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Not for Pad Practice</span></td></tr>
+          <tr><td><b>SPD-SX PRO App</b></td><td>Roland’s app for managing samples and kits on the pad, installed through Roland Cloud Manager. It reads your kits from the pad over USB. Close it while you practice if Pad Practice can’t see your pad.</td><td><span class="gp-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Not for Pad Practice</span></td></tr>
           <tr><td><b>Pad Practice</b></td><td>Runs in your browser. Nothing to download or install.</td><td><span class="gp-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>You’re already here</span></td></tr>
         </tbody>
       </table>
@@ -1369,9 +1412,11 @@ button.status:hover{border-color:var(--muted)}
     <div class="gp-trouble">
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>It says “Can’t connect”</summary><p>Open Pad Practice as its own website, not inside another page or app. Use Chrome or Edge. If you blocked MIDI earlier, click the lock icon next to the web address, allow MIDI devices, and reload.</p></details>
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My pad isn’t in the device list</summary><p>Check that Driver Mode is GENERIC, or VENDOR with Roland’s driver installed, and that you replugged the cable after changing it. Use a data cable in the COMPUTER port, plug it straight into the computer, and switch the pad on before opening the page. Still nothing? Try another USB port.</p></details>
-      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Another program may be using the pad</summary><p>On Windows, usually only one program can use a MIDI device at a time. Close music software such as a DAW, then press Connect pads again.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Another program may be using the pad</summary><p>On Windows, usually only one program can use a MIDI device at a time. Close music software such as a DAW, or your pad’s editor app (for example the SPD-SX PRO APP), then press Connect pads again.</p></details>
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>It’s connected, but the pads don’t do anything</summary><p>Look at the test above. If hits show up there, go to Practice and press Learn all notes so the app knows which pad is which. If nothing shows up, unplug the cable, plug it back in, and press Connect pads.</p></details>
-      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My hits always seem late</summary><p>Go to Setup and press Calibrate automatically. Tap along with the clicks on your real pads, and the app corrects the delay for you.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My hits always seem late</summary><p>Go to Settings → Connection and press Calibrate automatically. Tap along with the clicks on your real pads, and the app corrects the delay for you. Do this again after you change the sound output.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Switching kits on my pad doesn’t change the layout</summary><p>Your pad has to send a program change when you switch kits. On the SPD-SX PRO, set Program Change Tx to ON in MENU → SYSTEM → SYSTEM MIDI. Other pads and drum modules have a similar setting. In Settings → Connection, the MIDI monitor shows a “Kit change” line when it works, and Settings → Pads has Follow your pad’s kits switched on.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>I hear the click on the wrong device</summary><p>Go to Settings → Connection → Sound output, press Find sound devices, and choose your audio interface or headphones. Use Chrome or Edge.</p></details>
     </div>
   </section>
 
@@ -1389,6 +1434,37 @@ button.status:hover{border-color:var(--muted)}
     <div class="row" style="margin-top:10px">
       <button class="btn" id="calBtn">Calibrate automatically</button>
       <span class="hint" id="calMsg" style="margin:0" aria-live="polite">Plays 16 clicks. Tap along on your real pads for the most accurate result.</span>
+    </div>
+  </section>
+
+  <section class="panel" id="outputPanel" data-view="connection">
+    <h2>Sound output</h2>
+    <p class="hint">Choose where the click, drum sounds, and backing tracks play: an audio interface such as a Focusrite, your pad’s own USB audio, headphones, or speakers.</p>
+    <div class="row" style="align-items:flex-end;margin-top:10px">
+      <label style="flex:1 1 260px">Play sound on<select id="outSel"><option value="">Computer default</option></select></label>
+      <button class="btn" id="outFind" type="button">Find sound devices</button>
+      <button class="btn" id="outTest" type="button">Test sound</button>
+    </div>
+    <p class="hint" id="outMsg" aria-live="polite">Press Find sound devices to list them. Your browser only shows their names after you allow the microphone once. Pad Practice doesn’t record anything.</p>
+  </section>
+
+  <section class="panel" id="monitorPanel" data-view="connection">
+    <h2>MIDI monitor</h2>
+    <p class="hint">See everything your pads, drum modules, and other MIDI devices send: hits, kit changes, knobs, and pedals. Handy for checking a new device or setting.</p>
+    <div class="mon-bar" role="group" aria-label="Show these messages">
+      <label class="check"><input type="checkbox" id="monNotes"> Hits</label>
+      <label class="check"><input type="checkbox" id="monKits"> Kit changes</label>
+      <label class="check"><input type="checkbox" id="monCtrl"> Knobs and pedals</label>
+      <label class="check"><input type="checkbox" id="monOther"> Clock and other</label>
+      <span class="mon-btns"><button class="btn" id="monPause" type="button">Pause</button> <button class="btn" id="monClear" type="button">Clear</button></span>
+    </div>
+    <p class="mon-kit" id="monKit" aria-live="polite">No kit changes yet.</p>
+    <div class="mon-wrap" tabindex="0" aria-label="MIDI messages, newest first">
+      <table class="mon">
+        <caption class="vh">MIDI messages, newest first</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Device</th><th scope="col">Message</th><th scope="col">Details</th><th scope="col">Ch</th></tr></thead>
+        <tbody id="monBody"><tr class="empty"><td colspan="5">Connect your pads and play. Messages show up here.</td></tr></tbody>
+      </table>
     </div>
   </section>
 
@@ -1434,8 +1510,19 @@ button.status:hover{border-color:var(--muted)}
     <div class="pcbox">
       <h3>Follow your pad’s kits</h3>
       <label class="check"><input type="checkbox" id="pcAuto"> Switch layouts when I change kits on my pad</label>
-      <p class="hint" id="pcInfo">Your pad has to send a program change when you switch kits. Check its MIDI settings if nothing happens.</p>
-      <div class="row"><button class="btn" id="pcLearn" type="button">Link this layout to a pad kit</button></div>
+      <p class="hint">Each kit on your pad or drum module gets its own layout here. The first time you switch to a kit, Pad Practice copies your current layout for it, and changes you make while that kit is on are saved to it. Works with any device that sends a program change when you switch kits.</p>
+      <p class="pc-now" id="pcInfo" aria-live="polite">No kit changes received yet. Switch kits on your pad to try it.</p>
+      <details class="pc-help">
+        <summary>Nothing happens when I switch kits</summary>
+        <p>Your pad has to send a program change when you switch kits. Turn that on in its MIDI settings:</p>
+        <ul>
+          <li><b>SPD-SX PRO:</b> MENU → SYSTEM → SYSTEM MIDI → BASIC. Set MIDI Tx/Rx Sw and Program Change Tx to ON.</li>
+          <li><b>SPD-SX:</b> MENU → SETUP → MIDI. Turn program change on.</li>
+          <li><b>Other pads and drum modules:</b> look for a setting called Program Change, PC Tx, or Prog Chg Out, and turn it on.</li>
+        </ul>
+        <p>Then <button type="button" class="glink inl" id="pcToMon">open the MIDI monitor</button> and switch kits. A “Kit change” line means it works.</p>
+      </details>
+      <div class="row"><button class="btn" id="pcLearn" type="button">Link the current layout to a pad kit</button></div>
       <ul class="pclist" id="pcList"></ul>
     </div>
   </section>
@@ -1455,6 +1542,11 @@ button.status:hover{border-color:var(--muted)}
     </div>
     <p class="hint">Auto follows your device’s light or dark setting. In Light mode, the practice console and pad unit switch to a white studio finish.</p>
   </section>
+
+  <footer class="appfoot">
+    <p><b>Pad Practice</b> 2.1.0 · Free and open source</p>
+    <a class="projlink" href="https://claude.ai/artifact/6vDyhDoC3jL8X5LtzupKdK" target="_blank" rel="noopener"><span><small>More free projects</small><b>EDDSHK_PROJECTS</b></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+  </footer>
 
   <nav class="bottomnav" aria-label="Sections"><button class="tab" type="button" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14.5" rx="8" ry="3.2"/><path d="M4 14.5v2.7c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-2.7M8.5 11.6 5.5 3.8M15.5 11.6l3-7.8"/></svg><span>Play</span></button><button class="tab" type="button" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0V4ZM8 6H5.5v1a3 3 0 0 0 3 3M16 6h2.5v1a3 3 0 0 1-3 3M12 12.5V16M8.5 20h7l-.8-4H9.3z"/></svg><span>Progress</span></button><button class="tab" type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></button><button class="tab" type="button" data-tab="guides"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h6"/></svg><span>Guides</span></button></nav>
   <dialog class="guide" id="guide" aria-labelledby="guideTitle">
@@ -1499,7 +1591,8 @@ button.status:hover{border-color:var(--muted)}
           </ul></section>
           <section><h3>Setup</h3><ul>
             <li>Connect your pad and let the app measure your latency automatically.</li>
-            <li>Send the app’s tempo to your pad, load your own samples, and switch layouts automatically when you change kits on your pad.</li>
+            <li>Switch layouts automatically when you change kits on any pad or drum module, choose which audio interface plays the click, and see everything your devices send in the MIDI monitor.</li>
+            <li>Send the app’s tempo to your pad and load your own samples.</li>
             <li>Choose your hand pads for rudiments, and set each pad’s sound, real pad, and light color.</li>
           </ul></section>
         </div>
@@ -1659,8 +1752,10 @@ function monitorMidi(note,vel,name){
   const box=el.parentElement;box.classList.add("hit");clearTimeout(monitorMidi.t);monitorMidi.t=setTimeout(()=>box.classList.remove("hit"),140);
 }
 function onMidi(e){
+  monitorPush(e);
   const [st,d1,d2]=e.data;
-  if((st&0xF0)===0xC0){onProgram(d1);return;}
+  if((st&0xF0)===0xB0&&(d1===0||d1===32)){onBank(e,d1,d2);return;}
+  if((st&0xF0)===0xC0){onProgram(d1,e);return;}
   if((st&0xF0)===0x90 && d2>0){midiBlink();monitorMidi(d1,d2,e.target&&e.target.name);hit(e.timeStamp||performance.now(),d1,d2,null);}
 }
 $("connect").onclick=connectMidi;
@@ -1716,6 +1811,7 @@ function ensureAudio(){
     bus=audio.createGain();bus.connect(master);
     const verb=audio.createConvolver();verb.buffer=makeIR(2.2);
     send=audio.createGain();send.gain.value=K().room;bus.connect(send).connect(verb).connect(master);
+    if(S.sinkId&&audio.setSinkId)audio.setSinkId(S.sinkId).catch(()=>outMsg(`Couldn’t play on “${S.sinkLabel||"the chosen device"}”, so sound plays on the computer default. Is it plugged in?`));
   }
   return audio.resume();
 }
@@ -1813,7 +1909,7 @@ S.padNotes=load("padNotes",[null,null,null,null,null,null,null,null,null]);
 S.mapIdx=null;S.walk=false;S.editing=false;S.editIdx=null;
 S.layout=load("layout",null)||PADS.map((p,i)=>({role:p.role,note:S.padNotes[i]}));
 S.layoutName=load("layoutName","Default");
-function saveLayout(){save("layout",S.layout);}
+function saveLayout(){save("layout",S.layout);if(S.layoutName&&S.layoutName!=="Default"){const all=savedLayouts();if(all[S.layoutName]){all[S.layoutName]=JSON.parse(JSON.stringify(S.layout));save("layouts",all);}}}
 const SHORT={hat:"Hi-hat",ohat:"Open hat"};
 const PAD_COLORS=[["#FF4D4D","Red"],["#FF8A2B","Orange"],["#FFD23F","Yellow"],["#3DE38A","Green"],["#36E2D6","Teal"],["#4DA3FF","Blue"],["#7C6CFF","Indigo"],["#B07CFF","Violet"],["#E05CFF","Magenta"],["#FF6FB0","Pink"],["#FFFFFF","White"],["#8E96A3","Grey"]];
 const ROLE_COLORS={kick:"#FF4D4D",snare:"#FFFFFF",hat:"#36E2D6",ohat:"#3DE38A",ride:"#4DA3FF",crash:"#FFD23F",tom:"#B07CFF",tomlo:"#7C6CFF",tomfloor:"#E05CFF",clap:"#FF6FB0",rim:"#FF8A2B",cowbell:"#FFD23F",pad:"#8E96A3"};
@@ -1854,7 +1950,8 @@ function updateScreen(){
   const el=$("kitScreen");if(!el)return;
   const b=beat(), opt=$("mode").selectedOptions[0], sg=songOf(S.mode);
   const name=sg?`${sg.name}: ${songPart(sg,songBar).part.label}`:b?b.name:(opt?opt.text.replace(/ \(.*\)$/,""):"")+(S.meter&&S.meter!=="4/4"?` in ${S.meter}`:"");
-  el.innerHTML=`<span>${esc(name)}</span><span>${running?"▶ ":""}${S.bpm} BPM</span>`;
+  const pk=S.padKitSeen&&S.padKit?cap(kitLabel(S.padKit))+" · ":"";
+  el.innerHTML=`<span>${esc(name)}</span><span>${esc(pk)}${running?"▶ ":""}${S.bpm} BPM</span>`;
 }
 function setBeatHint(){
   const b=beat();
@@ -1916,13 +2013,14 @@ function renderLayouts(){
   sel.value=all[S.layoutName]?S.layoutName:"Default";
   $("layoutDel").disabled=sel.value==="Default";
 }
-$("layoutSel").onchange=e=>{
-  const n=e.target.value, all=savedLayouts();
+function useLayout(n){
+  const all=savedLayouts();
   if(n==="Default"){const notes=S.layout.map(p=>p.note);S.layout=PADS.map((p,i)=>({role:p.role,note:notes[i]??null}));}
   else if(all[n])S.layout=JSON.parse(JSON.stringify(all[n]));
   S.layoutName=n;save("layoutName",n);saveLayout();S.editIdx=S.editing?0:null;S.mapIdx=null;S.walk=false;
-  buildKit();renderLayouts();layoutMsg(`Loaded “${n}”.`);
-};
+  buildKit();renderLayouts();
+}
+$("layoutSel").onchange=e=>{useLayout(e.target.value);layoutMsg(`Loaded “${e.target.value}”.`);};
 $("layoutSave").onclick=()=>{
   let n=$("layoutName").value.trim()||(S.layoutName!=="Default"?S.layoutName:"");
   if(!n){$("layoutName").focus();layoutMsg("Type a name for this layout first.");return;}
@@ -3225,23 +3323,122 @@ $("smpList").addEventListener("change",async e=>{
 SDB.all().then(all=>{Object.assign(sampleRaw,all);renderSamples();}).catch(()=>renderSamples());
 $("kitSel").addEventListener("change",()=>{if(S.kit==="samples")decodeSamples();});
 
-/* ---------- Switch layouts with the pad's kits (program change) ---------- */
-S.pcAuto=load("pcAuto",false);const progMap=load("progMap",{});let pcLearning=false;
-$("pcAuto").checked=S.pcAuto;$("pcAuto").onchange=e=>{S.pcAuto=e.target.checked;save("pcAuto",S.pcAuto);};
+/* ---------- Follow the pad's kits (program change from any device) ---------- */
+function cap(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t;}
+function devName(src){const n=((src&&src.name)||"").trim();return n.replace(/^\d+\s*-\s*/,"").replace(/^MIDIIN\d*\s*\((.*)\)$/i,"$1").trim()||"MIDI device";}
+function kitLabel(k){return `kit ${k.prog+1}${k.bank?` (bank ${k.bank+1})`:""}`;}
+S.pcAuto=load("kitFollow",true);
+const kitMap=load("kitMap",null)||(()=>{const m={};Object.entries(load("progMap",{})).forEach(([pg,name])=>{m[`*|0|${pg}`]=name;});return m;})();
+save("kitMap",kitMap);
+S.padKit=load("padKit",null);S.padKitSeen=false;
+const bankState={};
+let pcLearning=false;
+$("pcAuto").checked=S.pcAuto;$("pcAuto").onchange=e=>{S.pcAuto=e.target.checked;save("kitFollow",S.pcAuto);};
+function uniqueLayoutName(base){const all=savedLayouts();let n=base,i=2;while(all[n]||n==="Default")n=`${base} (${i++})`;return n;}
 function renderPC(){
-  const ul=$("pcList");if(!ul)return;const all=Object.entries(progMap).sort((a,b)=>a[0]-b[0]);
-  ul.innerHTML=all.length?all.map(([pg,name])=>`<li><span>Pad kit ${+pg+1}</span><b>${esc(name)}</b><button class="padtool" type="button" data-pc="${pg}">Remove</button></li>`).join(""):"";
-  $("pcLearn").textContent=pcLearning?"Switch kits on your pad now…":"Link this layout to a pad kit";$("pcLearn").classList.toggle("learning",pcLearning);
+  const ul=$("pcList");if(!ul)return;
+  const rows=Object.entries(kitMap).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
+  ul.innerHTML=rows.map(([key,name])=>{const [dev,bank,prog]=key.split("|");return `<li><span>${dev==="*"?"Any device":esc(dev)}, ${esc(kitLabel({bank:+bank,prog:+prog}))}</span><b>${esc(name)}</b><button class="padtool" type="button" data-pc="${esc(key)}">Remove</button></li>`;}).join("");
+  $("pcLearn").textContent=pcLearning?"Switch kits on your pad now…":"Link the current layout to a pad kit";$("pcLearn").classList.toggle("learning",pcLearning);
 }
 $("pcLearn").onclick=()=>{pcLearning=!pcLearning;renderPC();if(pcLearning&&!midiAccess)connectMidi();};
-$("pcList").addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(!b)return;delete progMap[b.dataset.pc];save("progMap",progMap);renderPC();});
-function onProgram(n){
-  $("pcInfo").textContent=`Last kit change from your pad: kit ${n+1}.`;
-  if(pcLearning){progMap[n]=S.layoutName;save("progMap",progMap);pcLearning=false;renderPC();toast("Kit linked",`Pad kit ${n+1} now switches to “${S.layoutName}”`,"unlock");return;}
-  const name=progMap[n];if(!S.pcAuto||!name||name===S.layoutName)return;
-  const sel=$("layoutSel");if(![...sel.options].some(o=>o.value===name))return;
-  sel.value=name;sel.dispatchEvent(new Event("change"));toast("Layout switched",`Pad kit ${n+1}: “${name}”`,"unlock");
+$("pcList").addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(!b)return;delete kitMap[b.dataset.pc];save("kitMap",kitMap);renderPC();});
+$("pcToMon").onclick=()=>{showTab("connection");requestAnimationFrame(()=>$("monitorPanel").scrollIntoView({block:"start"}));};
+function onBank(e,cc,val){const key=devName(e.target)+"|"+(e.data[0]&15);const b=bankState[key]||(bankState[key]={msb:0,lsb:0});if(cc===0)b.msb=val;else b.lsb=val;}
+function onProgram(prog,e){
+  const dev=devName(e&&e.target), ch=e?e.data[0]&15:0, b=bankState[dev+"|"+ch]||{msb:0,lsb:0}, bank=b.msb*128+b.lsb;
+  S.padKit={dev,bank,prog};S.padKitSeen=true;save("padKit",S.padKit);
+  const key=`${dev}|${bank}|${prog}`, where=`${dev}, ${kitLabel(S.padKit)}`;
+  const info=$("pcInfo");info.textContent=`Last kit change: ${where}.`;info.classList.add("got");
+  monKitLine(where);
+  if(pcLearning){kitMap[key]=S.layoutName;save("kitMap",kitMap);pcLearning=false;renderPC();updateScreen();toast("Kit linked",`${where} now uses “${S.layoutName}”`,"unlock");return;}
+  if(!S.pcAuto){updateScreen();return;}
+  const all=savedLayouts();
+  let name=kitMap[key]||kitMap[`*|${bank}|${prog}`];
+  if(!name||(name!=="Default"&&!all[name])){
+    name=uniqueLayoutName(`${dev} ${kitLabel(S.padKit)}`);
+    all[name]=JSON.parse(JSON.stringify(S.layout));save("layouts",all);
+    kitMap[key]=name;save("kitMap",kitMap);
+    useLayout(name);
+    toast(`New layout for ${kitLabel(S.padKit)}`,"Copied from your last layout. If hits light the wrong squares, press Learn all notes.","unlock");
+  }else if(name!==S.layoutName){useLayout(name);toast(cap(kitLabel(S.padKit)),`Layout “${name}”`,"unlock");}
+  renderPC();updateScreen();
 }
+
+/* ---------- MIDI monitor ---------- */
+const MON={rows:[],paused:false,dirty:false,raf:0,show:Object.assign({notes:true,kits:true,ctrl:true,other:false},load("monShow",{}))};
+const CC_NAMES={0:"bank select",1:"modulation",4:"foot pedal",7:"volume",10:"pan",11:"expression",32:"bank select, fine",64:"footswitch"};
+const MON_BOX={notes:"monNotes",kits:"monKits",ctrl:"monCtrl",other:"monOther"};
+Object.entries(MON_BOX).forEach(([cat,id])=>{const c=$(id);c.checked=!!MON.show[cat];c.onchange=()=>{MON.show[cat]=c.checked;save("monShow",MON.show);};});
+function hexBytes(d){return [...d].slice(0,12).map(x=>x.toString(16).toUpperCase().padStart(2,"0")).join(" ")+(d.length>12?" …":"");}
+function monCat(d){const st=d[0],t=st&0xF0;if(st>=0xF0)return"other";if(t===0x90&&d[2]>0)return"notes";if(t===0xC0)return"kits";if(t===0xB0||t===0xA0||t===0xD0||t===0xE0)return"ctrl";return"other";}
+function monDesc(d){
+  const st=d[0],t=st&0xF0,d1=d[1],d2=d[2];
+  if(st===0xF8)return["Clock","Tempo pulse"];
+  if(st===0xFA)return["Start","Playback started"];if(st===0xFB)return["Continue","Playback continued"];if(st===0xFC)return["Stop","Playback stopped"];
+  if(st===0xF0)return["System exclusive",`${d.length} bytes: ${hexBytes(d)}`];
+  if(st>=0xF0)return["System",hexBytes(d)];
+  if(t===0x90&&d2>0){const i=padOfNote(d1);return["Hit",`Note ${d1}, velocity ${d2}, ${i>=0?`square ${i+1} (${padName(i)})`:"not mapped yet"}`];}
+  if(t===0x80||t===0x90)return["Release",`Note ${d1}`];
+  if(t===0xA0)return["Pressure",`Note ${d1}, ${d2}`];
+  if(t===0xB0)return["Controller",`CC ${d1}${CC_NAMES[d1]?` (${CC_NAMES[d1]})`:""}, value ${d2}`];
+  if(t===0xC0)return["Kit change",`Kit ${d1+1} (program ${d1})`];
+  if(t===0xD0)return["Pressure",String(d1)];
+  if(t===0xE0)return["Pitch bend",String(((d2<<7)|d1)-8192)];
+  return["Other",hexBytes(d)];
+}
+function monTime(t){return t.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})+"."+String(t.getMilliseconds()).padStart(3,"0");}
+function monitorPush(e){
+  const d=e.data;if(!d||!d.length||d[0]===0xFE||MON.paused)return;   // active sensing is never shown
+  const cat=monCat(d);if(!MON.show[cat])return;
+  const [msg,det]=monDesc(d);
+  MON.rows.unshift({t:new Date(),dev:devName(e.target),cat,msg,det,ch:d[0]<0xF0?(d[0]&15)+1:""});
+  if(MON.rows.length>200)MON.rows.length=200;
+  if(!MON.raf)MON.raf=requestAnimationFrame(monRender);
+}
+function monRender(){
+  MON.raf=0;const body=$("monBody");if(!body)return;
+  if($("monitorPanel").offsetParent===null){MON.dirty=true;return;}
+  MON.dirty=false;
+  body.innerHTML=MON.rows.length?MON.rows.slice(0,150).map(r=>`<tr class="m-${r.cat}"><td>${monTime(r.t)}</td><td>${esc(r.dev)}</td><td><span class="mtag">${r.msg}</span></td><td>${esc(r.det)}</td><td>${r.ch}</td></tr>`).join("")
+    :`<tr class="empty"><td colspan="5">${midiAccess?"Waiting for messages. Hit a pad or switch kits.":"Connect your pads and play. Messages show up here."}</td></tr>`;
+}
+function monKitLine(where){const el=$("monKit");el.textContent=`Last kit change: ${where}, at ${monTime(new Date()).slice(0,8)}.`;el.classList.add("got");}
+$("monPause").onclick=()=>{MON.paused=!MON.paused;$("monPause").textContent=MON.paused?"Resume":"Pause";$("monPause").setAttribute("aria-pressed",String(MON.paused));};
+$("monClear").onclick=()=>{MON.rows=[];monRender();};
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&MON.dirty)monRender();}).observe($("monitorPanel"));
+
+/* ---------- Sound output: any audio interface ---------- */
+S.sinkId=load("sinkId","");S.sinkLabel=load("sinkLabel","");
+const canSink=typeof AudioContext!=="undefined"&&"setSinkId" in AudioContext.prototype;
+function outMsg(t){const el=$("outMsg");if(el)el.textContent=t;}
+async function listOutputs(ask){
+  const md=navigator.mediaDevices;
+  if(!canSink||!md||!md.enumerateDevices){$("outSel").disabled=true;$("outFind").disabled=true;outMsg("This browser can’t choose a sound output. Use Chrome or Edge, or pick the output in your computer’s sound settings.");return;}
+  if(ask){try{const st=await md.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());}catch(e){outMsg("The browser didn’t allow it, so device names stay hidden. To try again, click the lock icon next to the web address and allow the microphone.");}}
+  let devs=[];try{devs=(await md.enumerateDevices()).filter(d=>d.kind==="audiooutput"&&d.deviceId&&d.deviceId!=="default"&&d.deviceId!=="communications");}catch(e){}
+  const sel=$("outSel");
+  sel.innerHTML='<option value="">Computer default</option>'+devs.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`Sound device ${i+1}`)}</option>`).join("");
+  if(S.sinkId&&!devs.some(d=>d.deviceId===S.sinkId))sel.insertAdjacentHTML("beforeend",`<option value="${esc(S.sinkId)}">${esc(S.sinkLabel||"Saved device")} (not found)</option>`);
+  sel.value=S.sinkId;
+  if(ask||devs.length)outMsg(devs.length?(devs.some(d=>d.label)?`${devs.length} sound ${devs.length===1?"device":"devices"} found.${S.sinkId?` Playing on “${S.sinkLabel}”.`:""}`:"Press Find sound devices to see their names."):"No other sound devices found. Plug in your audio interface and press Find sound devices again.");
+}
+async function applySink(){
+  if(!audio||!canSink)return true;
+  try{await audio.setSinkId(S.sinkId||"");return true;}
+  catch(e){outMsg(`Couldn’t play on “${S.sinkLabel||"that device"}”, so sound plays on the computer default. Is it plugged in?`);try{await audio.setSinkId("");}catch(_){}return false;}
+}
+function testSound(){const t=audio.currentTime+0.06;click(t,"accent",true);click(t+0.3,"beat",true);click(t+0.6,"beat",true);}
+$("outSel").onchange=async e=>{
+  const o=e.target.selectedOptions[0];S.sinkId=e.target.value;S.sinkLabel=S.sinkId&&o?o.textContent.replace(/ \(not found\)$/,""):"";
+  save("sinkId",S.sinkId);save("sinkLabel",S.sinkLabel);
+  await ensureAudio();
+  if(await applySink()){outMsg(S.sinkId?`Playing on “${S.sinkLabel}”. Run Calibrate automatically again, because every device has its own delay.`:"Playing on the computer default.");testSound();}
+};
+$("outFind").onclick=()=>listOutputs(true);
+$("outTest").onclick=async()=>{await ensureAudio();await applySink();testSound();};
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener("devicechange",()=>listOutputs(false));
+listOutputs(false);
 
 /* ---------- History ---------- */
 const MODE_NAMES={free:"Timing",singles:"Singles",doubles:"Doubles",paradiddle:"Paradiddle",sixstroke:"Six-stroke"};
