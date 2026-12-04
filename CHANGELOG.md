@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.4.0
+
+Read my SPD (beta)
+- New in Settings → Connection: Read my SPD reads your SPD-SX PRO's kit names and the sound on every pad over USB. It only reads: nothing on your SPD changes. Chrome or Edge on a computer.
+- The pads in the app now match each kit: named after your SPD's sounds (808 Kick, HH Closed…), with kick, snare, hi-hat and the rest worked out from those sounds, so beats light the right pads
+- Each kit's own MIDI notes come from the SPD, so a hit lights the matching pad on every kit
+- A kick or hi-hat on a trigger input (a kick pedal, a hi-hat trigger) gets a free square
+- Kit changes are followed without any setting on your SPD: the SPD tells Pad Practice, or Pad Practice checks every few seconds when you're not playing
+- After the first time, Pad Practice connects by itself when you open it. The pad screen shows the kit number and name, like the SPD's own screen
+- Your own changes to a kit's pads are kept
+- Details for troubleshooting, with a Copy button, in the same panel
+
 ## 2.3.0
 
 Plug in and play

@@ -64,6 +64,7 @@
 **Works with your gear**
 - Any pad, drum module, or MIDI controller that sends notes over USB
 - Plug and play for the Roland SPD-SX PRO: pads mapped, kits followed, and Listen first played on the pad's own sounds
+- Read my SPD (beta): reads an SPD-SX PRO's kit names and pad sounds over USB, so the app's pads match every kit and follow your kit changes
 - Layouts that follow your kits automatically when your device sends a program change
 - Sound output to any audio interface your browser can see
 - A MIDI monitor, automatic latency calibration, and tempo sync that sends MIDI clock to your pad
@@ -94,7 +95,7 @@ Then open `http://localhost:8000`.
 
 ## How it works
 
-Your pad sends a MIDI note-on message (note number and velocity) for each hit. Pad Practice schedules the click with the Web Audio API, records the exact time of every step, and compares each hit’s timestamp with the nearest step to get the offset in milliseconds. Kit changes arrive as MIDI program changes, the hi-hat pedal as a controller (often CC 4) or as different notes for open and closed, and sound output uses the browser’s audio output selection.
+Your pad sends a MIDI note-on message (note number and velocity) for each hit. Pad Practice schedules the click with the Web Audio API, records the exact time of every step, and compares each hit’s timestamp with the nearest step to get the offset in milliseconds. Kit changes arrive as MIDI program changes (or, with Read my SPD, from the SPD-SX PRO's USB serial port, using the read-only protocol worked out by the MIT-licensed [spdsx-pro-kitedit](https://github.com/jvolker/spdsx-pro-kitedit) project), the hi-hat pedal as a controller (often CC 4) or as different notes for open and closed, and sound output uses the browser’s audio output selection.
 
 ## Contributing
 
