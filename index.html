@@ -1642,7 +1642,7 @@ button.status:hover{border-color:var(--muted)}
   </section>
 
   <footer class="appfoot">
-    <p><b>Pad Practice</b> 2.4.0 · Free and open source</p>
+    <p><b>Pad Practice</b> 2.4.1 · Free and open source</p>
     <a class="projlink" href="https://claude.ai/artifact/6vDyhDoC3jL8X5LtzupKdK" target="_blank" rel="noopener"><span><small>More free projects</small><b>EDDSHK_PROJECTS</b></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
   </footer>
 
@@ -2024,7 +2024,7 @@ const DEVICE_PROFILES=[
 ];
 function profileOf(name){return DEVICE_PROFILES.find(p=>p.match.test(name||""))||null;}
 S.pnp=null;S.padSounds=load("padSounds",null);
-const SPD={port:null,reader:null,rx:[],rxLen:0,lastRx:0,frames:[],fwait:null,busy:false,log:[],data:load("spdData",null),kit:0,poll:null,notified:false,fw:""};
+const SPD={port:null,reader:null,rx:[],rxLen:0,lastRx:0,frames:[],fwait:null,busy:false,connecting:false,log:[],data:load("spdData",null),kit:0,poll:null,notified:false,fw:"",rxShown:0,txShown:0,hdrSeen:false};
 S.spdNotes=load("spdNotes",null);
 const lastCh={},sentAt={};let lastDev=null;
 function saveLayout(){save("layout",S.layout);if(S.layoutName&&S.layoutName!=="Default"){const all=savedLayouts();if(all[S.layoutName]){all[S.layoutName]=JSON.parse(JSON.stringify(S.layout));save("layouts",all);}}}
@@ -3551,18 +3551,25 @@ function spdWrap(p){
 }
 function spdPeek(n){const out=new Uint8Array(n);let o=0;for(const c of SPD.rx){const k=Math.min(c.length,n-o);out.set(c.subarray(0,k),o);o+=k;if(o>=n)break;}return out;}
 function spdTake(n){const out=new Uint8Array(n);let o=0;while(o<n){const c=SPD.rx[0],k=Math.min(c.length,n-o);out.set(c.subarray(0,k),o);o+=k;if(k===c.length)SPD.rx.shift();else SPD.rx[0]=c.subarray(k);}SPD.rxLen-=n;return out;}
+function spdLenAt(a,i){return a[i+16]|a[i+17]<<8|a[i+18]<<16|a[i+19]<<24;}
 function spdParse(){
+  // Frames: a 20-byte header with the payload length at bytes 16-19, then an F0 ... F7 payload.
+  // The SPD's own header bytes differ from the ones it accepts, so only the length and payload are checked.
   for(;;){
-    if(SPD.rxLen<20)return;
-    const h=spdPeek(20);
-    if(h[0]!==0x0d||h[1]!==0x60||h[2]!==0xe0){
-      const all=spdPeek(SPD.rxLen);let i=1;while(i+2<all.length&&!(all[i]===0x0d&&all[i+1]===0x60&&all[i+2]===0xe0))i++;
-      spdTake(Math.min(i,all.length));spdLog(`Skipped ${i} bytes to find the next frame`);continue;
+    if(SPD.rxLen<21)return;
+    const h=spdPeek(21), len=spdLenAt(h,0);
+    if(!(len>0&&len<=(1<<18)&&h[20]===0xF0)){
+      const all=spdPeek(SPD.rxLen);let i=1;
+      while(i+21<=all.length){const l=spdLenAt(all,i);if(l>0&&l<=(1<<18)&&all[i+20]===0xF0)break;i++;}
+      const drop=i+21<=all.length?i:Math.max(0,all.length-20);
+      if(!drop)return;
+      spdTake(drop);spdLog(`Skipped ${drop} bytes: ${spdHex(all.slice(0,drop),40)}`);continue;
     }
-    const len=h[16]|h[17]<<8|h[18]<<16|h[19]<<24;
-    if(len<=0||len>(1<<18)){spdTake(3);spdLog(`Bad frame length ${len}`);continue;}
     if(SPD.rxLen<20+len)return;
-    spdTake(20);spdFrame(spdTake(len));
+    const hdr=spdTake(20), pl=spdTake(len);
+    if(!SPD.hdrSeen){SPD.hdrSeen=true;spdLog("SPD frame header: "+spdHex(hdr,20));}
+    if(pl[len-1]!==0xF7)spdLog(`Frame without its F7 end: ${spdHex(pl,24)}`);
+    spdFrame(pl);
   }
 }
 function spdFrame(p){
@@ -3575,7 +3582,7 @@ function spdDt1(p){
   if(addr.every(x=>x===0)&&data.length>=2){const k=(data[0]<<4|data[1])+1;if(k>=1&&k<=200){SPD.notified=true;if(k!==SPD.kit&&!SPD.busy)spdApplyKit(k);}}
 }
 async function spdPump(reader){
-  try{for(;;){const {value,done}=await reader.read();if(done)break;if(value&&value.length){SPD.rx.push(value);SPD.rxLen+=value.length;SPD.lastRx=performance.now();spdParse();}}}
+  try{for(;;){const {value,done}=await reader.read();if(done)break;if(value&&value.length){if(SPD.rxShown<6){SPD.rxShown++;spdLog(`Got ${value.length} bytes: ${spdHex(value,48)}`);}SPD.rx.push(value);SPD.rxLen+=value.length;SPD.lastRx=performance.now();spdParse();}}}
   catch(e){spdLog("USB read stopped: "+e.message);}
   if(SPD.reader===reader)spdLost("Your SPD’s USB connection closed.");
 }
@@ -3588,7 +3595,7 @@ function spdNext(ms){
     SPD.fwait=wake;
   });
 }
-async function spdSend(p){const w=SPD.port.writable.getWriter();try{await w.write(spdWrap(Uint8Array.from(p)));}finally{w.releaseLock();}}
+async function spdSend(p){const f=spdWrap(Uint8Array.from(p));if(SPD.txShown<4){SPD.txShown++;spdLog(`Sent ${f.length} bytes: ${spdHex(f,48)}`);}const w=SPD.port.writable.getWriter();try{await w.write(f);}finally{w.releaseLock();}}
 async function spdCmd(p,ms){SPD.frames.length=0;await spdSend(p);return spdNext(ms||900);}
 const SPD_PING=[0xF0,0x41,0x6A,0x03,0x16,0,0,0,0,0,0,0,0,0,0,0,0xF7];
 function spdFwReq(field){const p=new Array(32).fill(0);p.splice(0,5,0xF0,0x41,0x6A,0x03,0x17);p[10]=0x40;p[15]=field;p[19]=1;p[31]=0xF7;return p;}
@@ -3706,12 +3713,25 @@ async function spdDisconnect(){
   try{if(port)await port.close();}catch(e){}
   spdLost("Disconnected. The SPD-SX PRO app can connect again.");
 }
+const spdSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function spdOpen(port){
-  try{await port.open({baudRate:230400,bufferSize:1<<20});}
-  catch(e){spdLog("Open failed: "+e.message);return false;}
-  SPD.port=port;SPD.reader=port.readable.getReader();SPD.rx=[];SPD.rxLen=0;SPD.frames.length=0;spdPump(SPD.reader);
-  const pong=await spdCmd(SPD_PING,900);
-  if(!pong){spdLog("No answer to ping");await spdDisconnect();return false;}
+  let opened=false;
+  for(let i=0;i<2&&!opened;i++){
+    try{await port.open({baudRate:230400,bufferSize:1<<20});opened=true;}
+    catch(e){spdLog("Open failed: "+e.message);if(i===0)await spdSleep(900);}
+  }
+  if(!opened)return false;
+  SPD.port=port;SPD.reader=port.readable.getReader();SPD.rx=[];SPD.rxLen=0;SPD.frames.length=0;SPD.rxShown=0;SPD.txShown=0;SPD.hdrSeen=false;spdPump(SPD.reader);
+  try{await port.setSignals({dataTerminalReady:true,requestToSend:true});spdLog("Ready signals (DTR, RTS) on");}catch(e){spdLog("Ready signals failed: "+e.message);}
+  await spdSleep(250);
+  if(SPD.frames.length){spdLog(`${SPD.frames.length} message(s) waiting after opening: ${SPD.frames.map(f=>spdHex(f,16)).join(" | ")}`);SPD.frames.length=0;}
+  let pong=null;
+  for(let t=0;t<3&&!pong;t++){
+    if(t===1){try{await port.setSignals({dataTerminalReady:false,requestToSend:false});await spdSleep(150);await port.setSignals({dataTerminalReady:true,requestToSend:true});spdLog("Ready signals switched off and on again");}catch(e){}await spdSleep(300);}
+    pong=await spdCmd(SPD_PING,1500);
+    if(!pong)spdLog(`No answer to ping (try ${t+1} of 3)`);
+  }
+  if(!pong){await spdDisconnect();return false;}
   spdLog("Ping answered: "+spdHex(pong,20));
   const fw=await spdCmd(spdFwReq(0),900);
   SPD.fw=fw&&fw.length>14&&fw[8]===0x17?spdText(fw,14,fw[13]):"";
@@ -3719,7 +3739,11 @@ async function spdOpen(port){
   return true;
 }
 async function spdConnect(ask){
-  if(SPD.busy)return;
+  if(SPD.busy||SPD.connecting)return;
+  SPD.connecting=true;
+  try{await spdConnectNow(ask);}finally{SPD.connecting=false;}
+}
+async function spdConnectNow(ask){
   if(!("serial" in navigator)){spdMsg("This browser can’t read your SPD over USB. Use Chrome or Edge on a computer.");return;}
   if(SPD.port){await spdReadAll();return;}
   let ports=[];
@@ -3779,10 +3803,10 @@ async function spdTick(){
 }
 $("spdRead").onclick=()=>spdConnect(true);
 $("spdOff").onclick=()=>spdDisconnect();
-$("spdCopy").onclick=async()=>{const t=`Pad Practice 2.4.0\n${navigator.userAgent}\nFirmware ${SPD.fw||"?"}\n`+SPD.log.join("\n");try{await navigator.clipboard.writeText(t);spdMsg("Details copied. Paste them in your message to the developer.");}catch(e){const r=document.createRange();r.selectNodeContents($("spdLog"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);spdMsg("Select all the details below and copy them.");}};
+$("spdCopy").onclick=async()=>{const t=`Pad Practice 2.4.1\n${navigator.userAgent}\nFirmware ${SPD.fw||"?"}\n`+SPD.log.join("\n");try{await navigator.clipboard.writeText(t);spdMsg("Details copied. Paste them in your message to the developer.");}catch(e){const r=document.createRange();r.selectNodeContents($("spdLog"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);spdMsg("Select all the details below and copy them.");}};
 if("serial" in navigator)try{
   navigator.serial.addEventListener("disconnect",e=>{if(e.target===SPD.port)spdLost("Your SPD was unplugged.");});
-  navigator.serial.addEventListener("connect",e=>{if(!SPD.port&&(e.target.getInfo().usbVendorId||0)===0x0582)setTimeout(()=>spdConnect(false),1200);});
+  navigator.serial.addEventListener("connect",e=>{if(!SPD.port&&(e.target.getInfo().usbVendorId||0)===0x0582)setTimeout(()=>spdConnect(false),2500);});
   setTimeout(()=>spdConnect(false).catch(e=>spdLog("Auto-connect: "+e.message)),1500);
 }catch(e){spdLog("USB events unavailable: "+e.message);}
 if(SPD.data)$("spdRead").textContent="Read my SPD again";
