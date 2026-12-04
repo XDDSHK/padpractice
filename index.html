@@ -540,6 +540,13 @@ select option,select optgroup{background:var(--field);color:var(--ink)}
 .m-ctrl .mtag{background:rgba(157,139,255,.26);color:#E2DCFF}
 .m-other .mtag{color:var(--meter-muted)}
 @media (max-width:520px){.mon-btns{margin-left:0}.pclist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.pclist li span,.pclist li b{grid-column:1}.pclist li .padtool{grid-column:2;grid-row:1/span 2;align-self:center}}
+/* Read my SPD */
+.beta{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;color:var(--next-text);border:1px solid color-mix(in srgb,var(--next) 60%,transparent)}
+.spd-bar{height:6px;margin-top:10px;border-radius:3px;background:var(--field);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.spd-bar[hidden]{display:none}
+.spd-bar i{display:block;height:100%;width:0;background:var(--cue);transition:width .2s}
+.spd-log{max-height:220px;overflow:auto;margin:8px 0;padding:10px;border-radius:8px;background:var(--field);color:var(--muted);font:12px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.kpad .pn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* Plug and play card */
 .pnp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;margin:0 0 14px;padding:14px 16px;border-radius:14px;
   background:linear-gradient(100deg,color-mix(in srgb,var(--meter-on) 13%,var(--surface)),var(--surface) 65%);border:1px solid color-mix(in srgb,var(--meter-on) 42%,var(--line))}
@@ -936,7 +943,7 @@ button.status:hover{border-color:var(--muted)}
       <div class="pnp-body">
         <b id="pnpTitle">Your pad is ready</b>
         <ul class="pnp-list" id="pnpList"></ul>
-        <div class="pnp-actions"><button class="btn" id="pnpClick" type="button">Play the click through my pad</button><button class="btn" id="pnpOk" type="button">Got it</button></div>
+        <div class="pnp-actions"><button class="btn" id="pnpRead" type="button">Read my kits from my SPD</button><button class="btn" id="pnpClick" type="button">Play the click through my pad</button><button class="btn" id="pnpOk" type="button">Got it</button></div>
         <p class="pnp-msg" id="pnpMsg" aria-live="polite"></p>
       </div>
     </div>
@@ -1465,7 +1472,7 @@ button.status:hover{border-color:var(--muted)}
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>It’s connected, but the pads don’t do anything</summary><p>Look at the test above. If hits show up there, go to Practice and press Learn all notes so the app knows which pad is which. If nothing shows up, unplug the cable, plug it back in, and press Connect pads.</p></details>
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My hits always seem late</summary><p>Go to Settings → Connection and press Calibrate automatically. Tap along with the clicks on your real pads, and the app corrects the delay for you. Do this again after you change the sound output.</p></details>
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Switching kits on my pad doesn’t change the layout</summary><p>Your pad has to send a program change when you switch kits. On the SPD-SX PRO, set Program Change Tx to ON in MENU → SYSTEM → SYSTEM MIDI. Other pads and drum modules have a similar setting. In Settings → Connection, the MIDI monitor shows a “Kit change” line when it works, and Settings → Pads has Follow your pad’s kits switched on.</p></details>
-      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My SPD’s kit name doesn’t show here</summary><p>Your pad tells Pad Practice which kit number is on, but not the kit’s name. Give the kit its name once: go to Settings → Pads → Pad layouts, pick the kit’s layout, type the name, and press Rename. From then on the pad screen here shows it whenever you switch to that kit.</p></details>
+      <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>My SPD’s kit name doesn’t show here</summary><p>On an SPD-SX PRO, go to Settings → Connection and press Read my SPD. Pad Practice then reads every kit’s name and the sound on each pad. On other pads, give a kit its name once: go to Settings → Pads → Pad layouts, pick the kit’s layout, type the name, and press Rename.</p></details>
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Open hi-hat notes light a different pad</summary><p>Go to Settings → Pads → Hi-hat and choose One hi-hat pad. Open and closed notes then both go on your hi-hat pad, like on a real kit. If you have a hi-hat pedal, press Set up my pedal there too.</p></details>
       <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v5M12 17.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>I hear the click on the wrong device</summary><p>Go to Settings → Connection → Sound output, press Find sound devices, and choose your audio interface or headphones. Use Chrome or Edge.</p></details>
     </div>
@@ -1486,6 +1493,20 @@ button.status:hover{border-color:var(--muted)}
       <button class="btn" id="calBtn">Calibrate automatically</button>
       <span class="hint" id="calMsg" style="margin:0" aria-live="polite">Plays 16 clicks. Tap along on your real pads for the most accurate result.</span>
     </div>
+  </section>
+
+  <section class="panel" id="spdUsbPanel" data-view="connection">
+    <h2>Read my SPD-SX PRO (beta)</h2>
+    <p class="hint">Pad Practice reads your kit names and the sound on every pad straight from your SPD-SX PRO over USB. Then its pads match each kit, and it follows you when you switch kits. It only reads: nothing on your SPD changes.</p>
+    <div class="row" style="margin-top:10px"><button class="btn" id="spdRead" type="button">Read my SPD</button><button class="btn" id="spdOff" type="button" hidden>Disconnect</button></div>
+    <p class="pc-now" id="spdMsg" aria-live="polite">Not connected. Close the SPD-SX PRO app first, press Read my SPD, and pick your SPD-SX PRO in the list. Chrome or Edge on a computer.</p>
+    <div class="spd-bar" id="spdBar" hidden><i id="spdBarFill"></i></div>
+    <details class="pc-help">
+      <summary>Details for troubleshooting</summary>
+      <p>If reading doesn’t work, press Copy details and send them to the developer. While Pad Practice is connected, the SPD-SX PRO app can’t connect: press Disconnect first.</p>
+      <pre class="spd-log" id="spdLog"></pre>
+      <button class="btn" id="spdCopy" type="button">Copy details</button>
+    </details>
   </section>
 
   <section class="panel" id="outputPanel" data-view="connection">
@@ -1621,7 +1642,7 @@ button.status:hover{border-color:var(--muted)}
   </section>
 
   <footer class="appfoot">
-    <p><b>Pad Practice</b> 2.3.0 · Free and open source</p>
+    <p><b>Pad Practice</b> 2.4.0 · Free and open source</p>
     <a class="projlink" href="https://claude.ai/artifact/6vDyhDoC3jL8X5LtzupKdK" target="_blank" rel="noopener"><span><small>More free projects</small><b>EDDSHK_PROJECTS</b></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
   </footer>
 
@@ -1668,7 +1689,7 @@ button.status:hover{border-color:var(--muted)}
           </ul></section>
           <section><h3>Setup</h3><ul>
             <li>Connect your pad and let the app measure your latency automatically.</li>
-            <li>Plug in an SPD-SX PRO and play: the pads, kits, and sounds are set up for you.</li>
+            <li>Plug in an SPD-SX PRO and play: the pads, kits, and sounds are set up for you. Read my SPD shows each kit’s real pad sounds and follows your kit changes.</li>
             <li>Play open and closed hi-hat on one pad, with or without a hi-hat pedal.</li>
             <li>Switch layouts automatically when you change kits on any pad or drum module, choose which audio interface plays the click, and see everything your devices send in the MIDI monitor.</li>
             <li>Send the app’s tempo to your pad and load your own samples.</li>
@@ -2003,6 +2024,8 @@ const DEVICE_PROFILES=[
 ];
 function profileOf(name){return DEVICE_PROFILES.find(p=>p.match.test(name||""))||null;}
 S.pnp=null;S.padSounds=load("padSounds",null);
+const SPD={port:null,reader:null,rx:[],rxLen:0,lastRx:0,frames:[],fwait:null,busy:false,log:[],data:load("spdData",null),kit:0,poll:null,notified:false,fw:""};
+S.spdNotes=load("spdNotes",null);
 const lastCh={},sentAt={};let lastDev=null;
 function saveLayout(){save("layout",S.layout);if(S.layoutName&&S.layoutName!=="Default"){const all=savedLayouts();if(all[S.layoutName]){all[S.layoutName]=JSON.parse(JSON.stringify(S.layout));save("layouts",all);}}}
 const SHORT={hat:"Hi-hat",ohat:"Open hat"};
@@ -2013,7 +2036,7 @@ function shownColor(c){return lightUI()&&/^#f{6}$/i.test(c)?"#2C2E33":c;}
 function padColor(i){const p=S.layout[i];return p.color||ROLE_COLORS[p.role]||"#FFFFFF";}
 function colorForRole(r){const i=S.layout.findIndex(p=>p.role===r);return i>=0?padColor(i):(ROLE_COLORS[r]||"#FFFFFF");}
 function paintSeqDots(){document.querySelectorAll("#seq .dot").forEach(d=>d.style.setProperty("--pc",colorForRole(d.dataset.r)));}
-function padName(i){const r=S.layout[i].role;return SHORT[r]||roleName(r);}
+function padName(i){const p=S.layout[i];return p.label||SHORT[p.role]||roleName(p.role);}
 function padOfNote(note){return S.layout.findIndex(p=>p.note===note);}
 function buildKit(){
   $("kit").innerHTML=S.layout.map((p,i)=>`<button class="kpad${i<3?" top":""}" data-i="${i}" data-role="${p.role}"><i class="pnum">${i+1}</i><em class="obadge">Open</em><span class="pn"></span><small></small><i class="stick"></i></button>`).join("");
@@ -2079,7 +2102,7 @@ function renderEditor(){
   });
 }
 $("edSound").innerHTML=Object.entries(VOICES).map(([key,v])=>`<option value="${key}">${v.name}</option>`).join("");
-$("edSound").onchange=e=>{S.layout[S.editIdx].role=e.target.value;saveLayout();ensureAudio();playVoice(e.target.value,0.9);kitState();};
+$("edSound").onchange=e=>{S.layout[S.editIdx].role=e.target.value;delete S.layout[S.editIdx].label;saveLayout();ensureAudio();playVoice(e.target.value,0.9);kitState();};
 $("edLearn").onclick=()=>{S.mapIdx=S.mapIdx===S.editIdx?null:S.editIdx;S.walk=false;kitState();if(S.mapIdx!==null&&!midiAccess)connectMidi();};
 $("edClear").onclick=()=>{S.layout[S.editIdx].note=null;S.mapIdx=null;saveLayout();kitState();};
 $("edColors").innerHTML=`<button class="sw auto" data-c="auto" title="Match the sound" aria-label="Automatic color">A</button>`+PAD_COLORS.map(([c,n])=>`<button class="sw" data-c="${c}" title="${n}" aria-label="${n}"></button>`).join("");
@@ -2091,7 +2114,8 @@ function assignPad(note){
   S.layout.forEach(p=>{if(p.note===note)p.note=null;});
   S.layout[S.mapIdx].note=note;saveLayout();
   flashEl($("kit").children[S.mapIdx]);
-  if(S.walk){let n=S.mapIdx+1;while(n<S.layout.length&&hatOne()&&S.layout[n].role==="ohat"&&hatPadIdx()>=0)n++;if(n<S.layout.length)S.mapIdx=n;else{S.mapIdx=null;S.walk=false;}}else S.mapIdx=null;
+  if(SPD.data&&S.layout.length===9&&S.layout.every(q=>q.label&&q.note!==null)){S.spdNotes=S.layout.map(q=>q.note);save("spdNotes",S.spdNotes);}
+  if(S.walk){let n=S.mapIdx+1;while(n<S.layout.length&&hatOne()&&S.layout[n].role==="ohat"&&!S.layout[n].label&&hatPadIdx()>=0)n++;if(n<S.layout.length)S.mapIdx=n;else{S.mapIdx=null;S.walk=false;}}else S.mapIdx=null;
   kitState();
 }
 $("mapKit").onclick=()=>{
@@ -3466,6 +3490,7 @@ function kitLabel(k){const p=profileOf(k.dev);if(p&&p.kitsPerBank)return `kit ${
 function isAutoKitName(n){return /^.+ kit \d+( \(bank \d+\))?( \(\d+\))?$/.test(n);}
 function kitShownName(){
   const k=S.padKit;if(!k)return "";
+  if(SPD.data&&profileOf(k.dev)){const kk=SPD.data.kits[(k.bank%128)*128+k.prog];if(kk&&kk.name)return kk.name;}
   const n=kitMap[`${k.dev}|${k.bank}|${k.prog}`];
   return n&&n===S.layoutName&&!isAutoKitName(n)?n:"";
 }
@@ -3495,6 +3520,7 @@ function onProgram(prog,e){
   monKitLine(where);
   if(pcLearning){kitMap[key]=S.layoutName;save("kitMap",kitMap);pcLearning=false;renderPC();updateScreen();toast("Kit linked",`${where} now uses “${S.layoutName}”`,"unlock");return;}
   if(!S.pcAuto){updateScreen();return;}
+  if(SPD.data&&profileOf(dev)){spdApplyKit((bank%128)*128+prog+1);return;}
   const all=savedLayouts();
   let name=kitMap[key]||kitMap[`*|${bank}|${prog}`];
   if(!name||(name!=="Default"&&!all[name])){
@@ -3506,6 +3532,260 @@ function onProgram(prog,e){
   }else if(name!==S.layoutName){useLayout(name);toast(cap(kitLabel(S.padKit)),`Layout “${name}”`,"unlock");}
   renderPC();updateScreen();
 }
+
+/* ---------- Read my SPD: kit names and pad sounds over USB (read only) ----------
+   The SPD-SX PRO speaks Roland DT1 SysEx in a transport frame over its USB serial port.
+   Protocol details from spdsx-pro-kitedit (github.com/jvolker/spdsx-pro-kitedit),
+   Copyright (c) 2026 Jonathan Feinberg, MIT License. */
+function spdLog(t){
+  const d=new Date(),line=`${d.toTimeString().slice(0,8)}.${String(d.getMilliseconds()).padStart(3,"0")} ${t}`;
+  SPD.log.push(line);if(SPD.log.length>400)SPD.log.shift();
+  const el=$("spdLog");if(el){el.textContent=SPD.log.join("\n");el.scrollTop=el.scrollHeight;}
+}
+function spdHex(a,n){return [...a.slice(0,n||24)].map(x=>x.toString(16).padStart(2,"0")).join(" ")+(a.length>(n||24)?` … (${a.length} bytes)`:"");}
+function spdMsg(t){$("spdMsg").textContent=t;}
+function spdBar(f){const b=$("spdBar");b.hidden=f===null;if(f!==null)$("spdBarFill").style.width=Math.round(Math.max(0,Math.min(1,f))*100)+"%";}
+function spdWrap(p){
+  const ch=p[1]===0x41?({0x10:7,0x6a:9,0x6c:8,0x7a:6}[p[2]]||7):7, f=new Uint8Array(20+p.length), n=p.length;
+  f.set([0x0d,0x60,0xe0,ch]);f.set([1,0,0,0],12);f[16]=n&255;f[17]=n>>8&255;f[18]=n>>16&255;f[19]=n>>>24&255;f.set(p,20);return f;
+}
+function spdPeek(n){const out=new Uint8Array(n);let o=0;for(const c of SPD.rx){const k=Math.min(c.length,n-o);out.set(c.subarray(0,k),o);o+=k;if(o>=n)break;}return out;}
+function spdTake(n){const out=new Uint8Array(n);let o=0;while(o<n){const c=SPD.rx[0],k=Math.min(c.length,n-o);out.set(c.subarray(0,k),o);o+=k;if(k===c.length)SPD.rx.shift();else SPD.rx[0]=c.subarray(k);}SPD.rxLen-=n;return out;}
+function spdParse(){
+  for(;;){
+    if(SPD.rxLen<20)return;
+    const h=spdPeek(20);
+    if(h[0]!==0x0d||h[1]!==0x60||h[2]!==0xe0){
+      const all=spdPeek(SPD.rxLen);let i=1;while(i+2<all.length&&!(all[i]===0x0d&&all[i+1]===0x60&&all[i+2]===0xe0))i++;
+      spdTake(Math.min(i,all.length));spdLog(`Skipped ${i} bytes to find the next frame`);continue;
+    }
+    const len=h[16]|h[17]<<8|h[18]<<16|h[19]<<24;
+    if(len<=0||len>(1<<18)){spdTake(3);spdLog(`Bad frame length ${len}`);continue;}
+    if(SPD.rxLen<20+len)return;
+    spdTake(20);spdFrame(spdTake(len));
+  }
+}
+function spdFrame(p){
+  if(p.length>=17&&p[1]===0x41&&p[2]===0x10&&p[8]===0x12){spdDt1(p);return;}
+  SPD.frames.push(p);if(SPD.fwait){const w=SPD.fwait;SPD.fwait=null;w();}
+}
+function spdDt1(p){
+  const addr=[...p.subarray(9,15)], data=p.subarray(15,p.length-2);
+  spdLog(`Pad message: ${spdHex(p,24)}`);
+  if(addr.every(x=>x===0)&&data.length>=2){const k=(data[0]<<4|data[1])+1;if(k>=1&&k<=200){SPD.notified=true;if(k!==SPD.kit&&!SPD.busy)spdApplyKit(k);}}
+}
+async function spdPump(reader){
+  try{for(;;){const {value,done}=await reader.read();if(done)break;if(value&&value.length){SPD.rx.push(value);SPD.rxLen+=value.length;SPD.lastRx=performance.now();spdParse();}}}
+  catch(e){spdLog("USB read stopped: "+e.message);}
+  if(SPD.reader===reader)spdLost("Your SPD’s USB connection closed.");
+}
+function spdNext(ms){
+  if(SPD.frames.length)return Promise.resolve(SPD.frames.shift());
+  return new Promise(res=>{
+    const start=performance.now();
+    const iv=setInterval(()=>{if(performance.now()-Math.max(start,SPD.lastRx)>ms){clearInterval(iv);if(SPD.fwait===wake)SPD.fwait=null;res(null);}},40);
+    const wake=()=>{clearInterval(iv);res(SPD.frames.shift()||null);};
+    SPD.fwait=wake;
+  });
+}
+async function spdSend(p){const w=SPD.port.writable.getWriter();try{await w.write(spdWrap(Uint8Array.from(p)));}finally{w.releaseLock();}}
+async function spdCmd(p,ms){SPD.frames.length=0;await spdSend(p);return spdNext(ms||900);}
+const SPD_PING=[0xF0,0x41,0x6A,0x03,0x16,0,0,0,0,0,0,0,0,0,0,0,0xF7];
+function spdFwReq(field){const p=new Array(32).fill(0);p.splice(0,5,0xF0,0x41,0x6A,0x03,0x17);p[10]=0x40;p[15]=field;p[19]=1;p[31]=0xF7;return p;}
+function spdBulk(sub,bank,arg){return [0xF0,0x41,0x6C,0x03,sub,0,0,0,0,bank,0,0,arg&255,arg>>8&255,arg>>16&255,arg>>>24&255,0xF7];}
+async function spdDump(bank,onBytes,firstOnly){
+  for(const b of [0x10,0x20,0x30,0x40])await spdCmd(spdBulk(0x05,b,0),1500);
+  await spdCmd(spdBulk(0x00,bank,0),1500);
+  const parts=[];let total=0,blocks=0;
+  for(let chunk=0;chunk<4096;chunk++){
+    SPD.frames.length=0;await spdSend(spdBulk(0x02,bank,0x24));
+    let n=0;
+    for(;;){
+      const p=await spdNext(n?1500:2500);
+      if(!p||p.length<4||p[1]!==0x41||p[2]!==0x6C||p[3]!==0x02)break;
+      if(p.length>15){parts.push(p.subarray(14,p.length-1));total+=p.length-15;}
+      n++;blocks++;if(onBytes)onBytes(total);
+    }
+    if(!n||firstOnly)break;
+  }
+  await spdCmd(spdBulk(0x01,bank,0),1500);
+  const out=new Uint8Array(total);let o=0;for(const x of parts){out.set(x,o);o+=x.length;}
+  spdLog(`Bank ${bank.toString(16)}: ${blocks} blocks, ${total} bytes${firstOnly?" (first batch)":""}`);
+  return out;
+}
+function spdText(img,at,len){let t="";for(let j=0;j<len&&at+j<img.length;j++){const c=img[at+j];t+=c>=32&&c<127?String.fromCharCode(c):" ";}return t.replace(/\s+$/,"");}
+function spdParseKits(img){
+  const kits=[], u16=a=>a+1<img.length?img[a]|img[a+1]<<8:0;
+  for(let i=0;i<200;i++){
+    const rec=0x262c+i*3528;if(rec+0x49a+18*60>img.length)break;
+    const pads=[],trig=[];
+    for(let q=0;q<9;q++){const top=rec+0x49a+q*2*60;pads.push({mode:img[rec+0x284+q*28],a:u16(top),b:u16(top+60)});}
+    for(let t=0;t<8;t++){const top=rec+0x49a+(18+t*2)*60;trig.push({a:u16(top),b:u16(top+60)});}
+    kits.push({name:spdText(img,rec,16),pads,trig});
+  }
+  // Each pad's MIDI note: find where the factory notes (60-68, or the notes learned here) sit in the pad table
+  const pats=[[60,61,62,63,64,65,66,67,68]];if(S.spdNotes&&new Set(S.spdNotes).size===9)pats.push(S.spdNotes);
+  let best=-1,bestN=0;
+  for(let x=0;x<28;x++){let n=0;kits.forEach((k,i)=>{const rec=0x262c+i*3528;if(pats.some(pt=>pt.every((v,q)=>img[rec+0x284+q*28+x]===v)))n++;});if(n>bestN){bestN=n;best=x;}}
+  if(bestN){
+    kits.forEach((k,i)=>{const rec=0x262c+i*3528,nt=a=>{const v=img[a];return v<128?v:null;};k.notes=k.pads.map((_,q)=>nt(rec+0x284+q*28+best));k.tnotes=k.trig.map((_,t)=>nt(rec+0x380+t*28+best));});
+    spdLog(`Pad notes found at pad-table offset ${best} (${bestN} kits with the usual notes)`);
+  }else spdLog("Pad notes not found in the kit data: using notes 60-68, or the notes you learned");
+  return kits;
+}
+function spdParseWaves(img,need){
+  const anchor=[..."PRELOAD 00001"].map(c=>c.charCodeAt(0));let pos=-1;
+  for(let i=0;i+anchor.length<=img.length;i++){if(img[i]!==0x50)continue;let ok=true;for(let j=1;j<anchor.length;j++)if(img[i+j]!==anchor[j]){ok=false;break;}if(ok){pos=i;break;}}
+  if(pos<0x28)return null;
+  const rec1=pos-0x28, waves={};
+  for(const i of need){
+    const off=rec1+(i-1)*164;if(i<1||off+164>img.length)continue;
+    const n=spdText(img,off+0x18,16);if(!n)continue;
+    waves[i]={n,c:img[off+0x14]|img[off+0x15]<<8};
+  }
+  return waves;
+}
+const SPD_TOMS=["tom","tomlo","tomfloor"];
+function spdGuessRole(name,cat,mode){
+  const n=(name||"").toLowerCase();
+  if(mode===7)return "hat";
+  if(/open\s*h|hh\s*op|\bohh?\b|hat\s*op/.test(n))return "ohat";
+  if(/kick|\bbd\b|bass\s*dr/.test(n)||cat===1||cat===2)return "kick";
+  if(/rim|x-?stick|cross\s*st/.test(n)||cat===5)return "rim";
+  if(/snare|\bsd\b/.test(n)||cat===3||cat===4)return "snare";
+  if(/clap|\bcp\b/.test(n)||cat===6)return "clap";
+  if(/\btom|floor/.test(n)||cat===7||cat===8)return "tom";
+  if(/hat|\bhh\b/.test(n)||cat===9||cat===10)return "hat";
+  if(/ride/.test(n)||cat===12)return "ride";
+  if(/crash|splash|china|cym/.test(n)||cat===11||cat===13||cat===14)return "crash";
+  if(/cow/.test(n))return "cowbell";
+  return "pad";
+}
+function spdLayoutFor(k){
+  const kit=SPD.data.kits[k-1], W=SPD.data.waves||{}, used={};
+  const notes=kit.notes&&kit.notes.some(n=>n!==null)?kit.notes:(S.spdNotes||DEVICE_PROFILES[0].notes);
+  const out=kit.pads.map((p,i)=>{
+    const wi=p.a||p.b, w=W[wi];
+    let role=wi?spdGuessRole(w&&w.n,w&&w.c,p.mode):"pad";
+    if(role==="tom"){role=SPD_TOMS[used.tom||0]||"pad";used.tom=(used.tom||0)+1;}
+    else if(role!=="pad"){if(used[role])role="pad";else used[role]=1;}
+    return {role,note:notes[i]??null,label:wi?(w?w.n:`Sound ${wi}`):"Empty"};
+  });
+  // A kick or hi-hat on a trigger input (a kick pedal, a hi-hat trigger) gets a free square, so beats can light it
+  (kit.trig||[]).forEach((t,i)=>{
+    const wi=t.a||t.b, w=W[wi];if(!wi)return;
+    const role=spdGuessRole(w&&w.n,w&&w.c,0);
+    if(!["kick","snare","hat","ohat","crash","ride"].includes(role)||used[role])return;
+    const free=out.findIndex(q=>q.label==="Empty");const slot=free>=0?free:out.findIndex(q=>q.role==="pad");if(slot<0)return;
+    out[slot]={role,note:(kit.tnotes&&kit.tnotes[i]!=null)?kit.tnotes[i]:69+i,label:`${w?w.n:"Sound "+wi} (trigger ${i+1})`};used[role]=1;
+  });
+  return out;
+}
+function spdApplyKit(k){
+  if(!SPD.data||!SPD.data.kits[k-1])return;
+  SPD.kit=k;
+  const kit=SPD.data.kits[k-1], name=`${k} ${kit.name||"Kit"}`.trim(), all=savedLayouts(), sig=load("spdSig",{});
+  const built=spdLayoutFor(k), mine=all[name]&&sig[name]&&JSON.stringify(all[name])!==sig[name];
+  if(!mine){all[name]=built;sig[name]=JSON.stringify(built);save("layouts",all);save("spdSig",sig);}
+  const dev=(S.pnp&&S.pnp.name)||"SPD-SX PRO", bank=k>128?1:0, prog=(k-1)%128;
+  kitMap[`${dev}|${bank}|${prog}`]=name;save("kitMap",kitMap);
+  S.padKit={dev,bank,prog};S.padKitSeen=true;save("padKit",S.padKit);
+  if(S.layoutName!==name)useLayout(name);
+  const info=$("pcInfo");if(info){info.textContent=`Your SPD is on kit ${k}: ${kit.name||"no name"}.`;info.classList.add("got");}
+  kitState();renderPC();updateScreen();
+  spdLog(`Kit ${k} “${kit.name}”: ${S.layout.map(q=>`${q.label||"(your choice)"}=${q.role}`).join(", ")}${mine?" (your edited layout kept)":""}`);
+}
+function spdLost(t){
+  clearInterval(SPD.poll);SPD.poll=null;SPD.port=null;SPD.reader=null;SPD.busy=false;SPD.frames.length=0;SPD.rx=[];SPD.rxLen=0;
+  $("spdOff").hidden=true;$("spdRead").textContent=SPD.data?"Read my SPD again":"Read my SPD";spdBar(null);
+  if(t){spdMsg(t);spdLog(t);}
+}
+async function spdDisconnect(){
+  const port=SPD.port,reader=SPD.reader;SPD.reader=null;
+  try{if(reader){await reader.cancel();reader.releaseLock();}}catch(e){}
+  try{if(port)await port.close();}catch(e){}
+  spdLost("Disconnected. The SPD-SX PRO app can connect again.");
+}
+async function spdOpen(port){
+  try{await port.open({baudRate:230400,bufferSize:1<<20});}
+  catch(e){spdLog("Open failed: "+e.message);return false;}
+  SPD.port=port;SPD.reader=port.readable.getReader();SPD.rx=[];SPD.rxLen=0;SPD.frames.length=0;spdPump(SPD.reader);
+  const pong=await spdCmd(SPD_PING,900);
+  if(!pong){spdLog("No answer to ping");await spdDisconnect();return false;}
+  spdLog("Ping answered: "+spdHex(pong,20));
+  const fw=await spdCmd(spdFwReq(0),900);
+  SPD.fw=fw&&fw.length>14&&fw[8]===0x17?spdText(fw,14,fw[13]):"";
+  spdLog("Firmware: "+(SPD.fw||"(no answer)"));
+  return true;
+}
+async function spdConnect(ask){
+  if(SPD.busy)return;
+  if(!("serial" in navigator)){spdMsg("This browser can’t read your SPD over USB. Use Chrome or Edge on a computer.");return;}
+  if(SPD.port){await spdReadAll();return;}
+  let ports=[];
+  try{ports=(await navigator.serial.getPorts()).filter(p=>(p.getInfo().usbVendorId||0)===0x0582);}
+  catch(e){if(ask)spdMsg("This page isn’t allowed to use USB devices. Open padpractice.pro in Chrome or Edge.");spdLog("USB not allowed: "+e.message);return;}
+  if(!ports.length&&ask){
+    try{ports=[await navigator.serial.requestPort({filters:[{usbVendorId:0x0582}]})];}
+    catch(e){spdMsg("No SPD picked. Press Read my SPD and choose your SPD-SX PRO in the list.");spdLog("Port picker: "+e.message);return;}
+  }
+  if(!ports.length)return;
+  SPD.busy=true;spdMsg("Connecting to your SPD…");
+  let ok=false;
+  for(const port of ports){const i=port.getInfo();spdLog(`Trying USB device ${(i.usbVendorId||0).toString(16)}:${(i.usbProductId||0).toString(16)}`);if(await spdOpen(port)){ok=true;break;}}
+  SPD.busy=false;
+  if(!ok){spdMsg("Couldn’t talk to your SPD. Close the SPD-SX PRO app, unplug the SPD and plug it back in, then try again.");return;}
+  $("spdOff").hidden=false;
+  await spdReadAll();
+}
+async function spdReadAll(){
+  if(SPD.busy||!SPD.port)return;
+  SPD.busy=true;const t0=performance.now();
+  try{
+    spdMsg("Reading your kits…");spdBar(0);
+    const kimg=await spdDump(0x10,b=>spdBar(Math.min(1,b/700000)*0.35));
+    const kits=spdParseKits(kimg), cur=kimg.length>=2?(kimg[0]|kimg[1]<<8)+1:0;
+    if(kits.length<200){throw new Error(`only ${kits.length} kits in ${kimg.length} bytes`);}
+    const need=new Set();kits.forEach(k=>k.pads.forEach(q=>{if(q.a)need.add(q.a);if(q.b)need.add(q.b);}));
+    let waves=SPD.data&&SPD.data.waves||{};
+    if([...need].some(i=>!waves[i])){
+      spdMsg("Reading the sounds on your pads…");
+      const wimg=await spdDump(0x20,b=>spdBar(0.35+Math.min(1,b/3400000)*0.65));
+      const w=spdParseWaves(wimg,need);
+      if(!w)throw new Error(`sound list not found in ${wimg.length} bytes`);
+      waves=w;
+    }
+    SPD.data={at:Date.now(),fw:SPD.fw,kits,waves};save("spdData",SPD.data);
+    spdBar(null);
+    const named=kits.filter(k=>k.name).length;
+    spdLog(`Read ${kits.length} kits (${named} named) and ${Object.keys(waves).length} sounds in ${Math.round(performance.now()-t0)} ms. Current kit ${cur}.`);
+    SPD.busy=false;
+    if(cur>=1&&cur<=200)spdApplyKit(cur);
+    spdMsg(`Connected. Read ${kits.length} kits${cur?`, and your SPD is on kit ${cur}: ${kits[cur-1].name||"no name"}`:""}. Switch kits on your SPD and the pads here follow.`);
+    $("spdRead").textContent="Read my SPD again";
+    spdStartPoll();
+    const pr=$("pnpRead");if(pr)pr.hidden=true;
+  }catch(e){
+    SPD.busy=false;spdBar(null);spdLog("Read failed: "+e.message);
+    spdMsg("Reading your SPD didn’t work. Open Details for troubleshooting below, press Copy details, and send them to the developer.");
+  }
+}
+function spdStartPoll(){clearInterval(SPD.poll);SPD.poll=setInterval(spdTick,4000);}
+async function spdTick(){
+  if(!SPD.port||SPD.busy||running||SPD.notified||document.hidden)return;
+  SPD.busy=true;const t0=performance.now();
+  try{const img=await spdDump(0x10,null,true),k=img.length>=2?(img[0]|img[1]<<8)+1:0;spdLog(`Kit check: ${k} (${Math.round(performance.now()-t0)} ms)`);SPD.busy=false;if(k>=1&&k<=200&&k!==SPD.kit)spdApplyKit(k);}
+  catch(e){SPD.busy=false;spdLog("Kit check failed: "+e.message);}
+}
+$("spdRead").onclick=()=>spdConnect(true);
+$("spdOff").onclick=()=>spdDisconnect();
+$("spdCopy").onclick=async()=>{const t=`Pad Practice 2.4.0\n${navigator.userAgent}\nFirmware ${SPD.fw||"?"}\n`+SPD.log.join("\n");try{await navigator.clipboard.writeText(t);spdMsg("Details copied. Paste them in your message to the developer.");}catch(e){const r=document.createRange();r.selectNodeContents($("spdLog"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);spdMsg("Select all the details below and copy them.");}};
+if("serial" in navigator)try{
+  navigator.serial.addEventListener("disconnect",e=>{if(e.target===SPD.port)spdLost("Your SPD was unplugged.");});
+  navigator.serial.addEventListener("connect",e=>{if(!SPD.port&&(e.target.getInfo().usbVendorId||0)===0x0582)setTimeout(()=>spdConnect(false),1200);});
+  setTimeout(()=>spdConnect(false).catch(e=>spdLog("Auto-connect: "+e.message)),1500);
+}catch(e){spdLog("USB events unavailable: "+e.message);}
+if(SPD.data)$("spdRead").textContent="Read my SPD again";
 
 /* ---------- Plug and play ---------- */
 function pnpFind(){let p=null;if(midiAccess)midiAccess.inputs.forEach(i=>{if(!p)p=profileOf(i.name);});return p;}
@@ -3527,10 +3807,13 @@ function pnpShow(mapped){
   if(p.foot)items.push(`Your hi-hat pedal’s closed sound (note ${p.foot}) plays along and never counts as a wrong hit.`);
   $("pnpTitle").textContent=`Your ${p.name} is ready`;
   $("pnpList").innerHTML=items.map(t=>`<li>${esc(t)}</li>`).join("");
+  if(p.id==="spdsxpro")items.push(SPD.data?"Your kits were read from your SPD: the pads here show each kit’s sounds and follow your kit changes.":"Press Read my kits from my SPD to show each kit’s real sounds on the pads here, and to follow your kit changes without any setting on your SPD.");
+  $("pnpRead").hidden=!(p.id==="spdsxpro"&&"serial" in navigator&&!SPD.port);
   $("pnpClick").textContent=`Play the click through my ${p.name}`;
   $("pnpClick").hidden=!canSink||!!(S.sinkLabel&&p.match.test(S.sinkLabel));
   $("pnpMsg").textContent="";$("pnp").hidden=false;
 }
+$("pnpRead").onclick=()=>spdConnect(true);
 $("pnpOk").onclick=()=>{$("pnp").hidden=true;const seen=load("pnpSeen",[]);if(S.pnp&&!seen.includes(S.pnp.id)){seen.push(S.pnp.id);save("pnpSeen",seen);}};
 $("pnpClick").onclick=async()=>{
   const p=S.pnp;if(!p)return;
