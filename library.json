@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "about": "Community beat library for Pad Practice. Add your beat to the beats list and open a pull request. Each track is one bar: x = note, X = accent, g = ghost note, . = rest. Use sub 2 for eighths (8 characters), 3 for triplets (12), or 4 for sixteenths (16). Sounds: kick, snare, rim, clap, hat, ohat, ride, crash, tom, tomlo, tomfloor, cowbell, pad.",
+  "beats": [
+    {
+      "name": "Motown backbeat",
+      "style": "Soul",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x.....x.x.......",
+        "snare": "....X.......X...",
+        "hat": "x.x.x.x.x.x.x.x."
+      }
+    },
+    {
+      "name": "Disco hustle",
+      "style": "Disco",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x...x...x...x...",
+        "clap": "....x.......x...",
+        "hat": "x...x...x...x...",
+        "ohat": "..x...x...x...x."
+      }
+    },
+    {
+      "name": "Trap hats",
+      "style": "Trap",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x......x..x.....",
+        "snare": "........X.......",
+        "hat": "x.x.xxx.x.x.xxxx"
+      }
+    },
+    {
+      "name": "Dembow groove",
+      "style": "Reggaeton",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x...x...x...x...",
+        "snare": "...x..x....x..x.",
+        "hat": "x.x.x.x.x.x.x.x."
+      }
+    },
+    {
+      "name": "Breakbeat",
+      "style": "Breaks",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x.x.......xx....",
+        "snare": "....X..g.g..X...",
+        "hat": "x.x.x.x.x.x.x.x."
+      }
+    },
+    {
+      "name": "Afrobeat",
+      "style": "Afro",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x.....x...x.....",
+        "snare": "....x..x.......x",
+        "hat": "x.xx.xx.x.xx.xx."
+      }
+    },
+    {
+      "name": "Second line",
+      "style": "New Orleans",
+      "author": "Pad Practice",
+      "sub": 4,
+      "tracks": {
+        "kick": "x.......x.....x.",
+        "snare": "x..x..x.x.g..x.g",
+        "hat": "..x...x...x...x."
+      }
+    },
+    {
+      "name": "Punk eighths",
+      "style": "Punk",
+      "author": "Pad Practice",
+      "sub": 2,
+      "tracks": {
+        "kick": "x.x.x.x.",
+        "snare": ".x.x.x.x",
+        "crash": "x.......",
+        "hat": ".xxxxxxx"
+      }
+    }
+  ]
+}
