@@ -38,6 +38,7 @@
 **Practice**
 - Metronome with a one-bar count-in, 40–240 BPM, and a timing meter that shows every hit in milliseconds
 - A pad unit that lights up the pad to hit next, with a step grid that grades every note
+- One hi-hat pad for open and closed notes, with or without a hi-hat pedal. With a pedal, your foot decides and Pad Practice checks it.
 - Rudiments: singles, doubles, paradiddles, six-stroke rolls, flams, drags, and more
 - Beats, whole songs with fills, odd time signatures (3/4, 5/4, 6/8, 7/8), and polyrhythms
 - Accents and ghost notes graded by how hard you hit
@@ -88,7 +89,7 @@ Then open `http://localhost:8000`.
 
 ## How it works
 
-Your pad sends a MIDI note-on message (note number and velocity) for each hit. Pad Practice schedules the click with the Web Audio API, records the exact time of every step, and compares each hit’s timestamp with the nearest step to get the offset in milliseconds. Kit changes arrive as MIDI program changes, and sound output uses the browser’s audio output selection.
+Your pad sends a MIDI note-on message (note number and velocity) for each hit. Pad Practice schedules the click with the Web Audio API, records the exact time of every step, and compares each hit’s timestamp with the nearest step to get the offset in milliseconds. Kit changes arrive as MIDI program changes, the hi-hat pedal as a controller (often CC 4) or as different notes for open and closed, and sound output uses the browser’s audio output selection.
 
 ## Contributing
 
