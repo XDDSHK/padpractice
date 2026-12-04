@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0
+
+Plug in and play
+- Plug in an SPD-SX PRO and it's ready: pads 1 to 9 are mapped to its factory notes (60 to 68), with no Learn all notes needed. A card on the practice page shows what was set up. A layout you mapped yourself is kept.
+- Listen first and taps on the screen play your pad's own sounds, so the demo sounds like your kit. This is on by itself for the SPD-SX PRO, and any pad or drum module that makes its own sound can turn it on in Settings → Pads.
+- One tap plays the click through your SPD-SX PRO, so the click and your kit come out of the same headphones
+- Kits 129 to 200 on the SPD-SX PRO show their real numbers
+- Kit names: rename a kit's layout to the name on your pad, and the pad screen shows it whenever that kit is on
+- The SPD-SX PRO's hi-hat pedal note (44) plays along and never counts as a wrong hit
+- The MIDI monitor shows SPD-SX PRO kit numbers and names the hi-hat pedal note
+
 ## 2.2.0
 
 One hi-hat, like a real kit

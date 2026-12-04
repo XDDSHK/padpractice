@@ -26,6 +26,10 @@
     <td><img src="screenshots/10-sound-output.png" alt="Sound output picker with a Focusrite interface selected"><br><b>Sound output.</b> Play the click and backing tracks through your audio interface, for example a Focusrite or your pad’s own USB audio.</td>
   </tr>
   <tr>
+    <td><img src="screenshots/12-hi-hat.png" alt="Open hi-hat cued on the hi-hat pad with an Open badge, and round open notes in the step grid"><br><b>One hi-hat pad.</b> Open and closed hi-hat on the same pad, like a real kit. With a hi-hat pedal, your foot decides and Pad Practice checks it.</td>
+    <td><img src="screenshots/13-plug-and-play.png" alt="Setup card after plugging in an SPD-SX PRO, with the kit name on the pad screen"><br><b>Plug and play.</b> Plug in an SPD-SX PRO: pads mapped, kits followed with their names, and Listen first played on the pad’s own sounds.</td>
+  </tr>
+  <tr>
     <td><img src="screenshots/11-kit-following.png" alt="Follow your pad's kits, with a layout per kit for two devices"><br><b>Kit following.</b> Each kit on your pad or drum module gets its own layout, and Pad Practice switches with you.</td>
     <td align="center"><img src="screenshots/08-phone.png" alt="Pad Practice on a phone screen" width="230"><br><b>Phone.</b> The same app on a phone screen.</td>
   </tr>
@@ -59,6 +63,7 @@
 
 **Works with your gear**
 - Any pad, drum module, or MIDI controller that sends notes over USB
+- Plug and play for the Roland SPD-SX PRO: pads mapped, kits followed, and Listen first played on the pad's own sounds
 - Layouts that follow your kits automatically when your device sends a program change
 - Sound output to any audio interface your browser can see
 - A MIDI monitor, automatic latency calibration, and tempo sync that sends MIDI clock to your pad
@@ -68,7 +73,7 @@
 1. Connect your pad or drum module to your computer with a USB cable. Most work without a driver. On the Roland SPD-SX PRO, set Driver Mode to GENERIC, or use VENDOR with Roland’s driver.
 2. Open [padpractice.pro](https://padpractice.pro) in **Chrome** or **Edge**. Safari and iPhone can’t use MIDI in the browser.
 3. Press **Connect pads** and allow MIDI access.
-4. Press **Learn all notes** under the pads and hit each real pad in turn.
+4. Press **Learn all notes** under the pads and hit each real pad in turn. An SPD-SX PRO is mapped for you, so you can skip this step.
 5. Pick a drill or beat, press **Start** (or the space bar), and play along.
 
 Tips:
